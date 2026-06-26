@@ -1,0 +1,17 @@
+# secrets
+.env
+**/.env.local
+
+# python
+backend/.venv/
+__pycache__/
+*.pyc
+backend/*.db
+
+# node / next
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
+.DS_Store

@@ -1,0 +1,334 @@
+@import url("https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap");
+
+:root {
+  /* やわらかく親しみのあるブラッシュ系パレット */
+  --bg: #fff7f6;
+  --bg-2: #ffeef1;
+  --panel: #ffffff;
+  --panel-2: #fdf1f3;
+  --border: #f6dde3;
+  --text: #5b4750;
+  --muted: #ab97a0;
+  --accent: #f178a0; /* ローズピンク（主役） */
+  --accent-soft: #ffd9e4;
+  --good: #43c39b; /* ミント */
+  --bad: #f0788f; /* ソフトなローズレッド */
+  --warn: #e7972f; /* あたたかいアンバー */
+  --shadow: 0 8px 24px rgba(241, 120, 160, 0.12);
+  --shadow-sm: 0 3px 10px rgba(241, 120, 160, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(1100px 600px at 100% -10%, var(--bg-2), transparent 60%),
+    radial-gradient(900px 500px at -10% 0%, #fdeafc 0%, transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "M PLUS Rounded 1c", -apple-system, "Hiragino Maru Gothic ProN",
+    "Segoe UI", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+}
+
+/* ---- ナビ ---- */
+.nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav .brand {
+  font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  margin-right: 14px;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+
+.nav a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.nav a.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav a:hover:not(.active) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.nav .spacer {
+  flex: 1;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 500;
+  background: #fff;
+}
+
+.badge.mock {
+  color: #c9821f;
+  border-color: #fbe2bd;
+  background: #fff5e3;
+}
+
+.badge.live {
+  color: #2f9e7d;
+  border-color: #bdeede;
+  background: #e8fbf3;
+}
+
+/* ---- 見出し ---- */
+h1 {
+  font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif;
+  font-size: 26px;
+  margin: 6px 0 6px;
+  color: var(--text);
+}
+
+h2 {
+  font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif;
+  font-size: 19px;
+  margin: 30px 0 14px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 22px;
+  line-height: 1.7;
+}
+
+/* ---- カード ---- */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.grid.cols-2 {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* ---- フォーム ---- */
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 14px 0 6px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+input[type="file"] {
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  background: linear-gradient(135deg, #f78bb0, var(--accent));
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(241, 120, 160, 0.32);
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--accent);
+  border: 1.5px solid var(--accent-soft);
+  box-shadow: none;
+}
+
+button.secondary:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+/* ---- メトリクス ---- */
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metric .big {
+  font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.metric .lbl {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---- ピル ---- */
+.pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.pill.sig {
+  background: #e8fbf3;
+  color: #2f9e7d;
+}
+
+.pill.nsig {
+  background: var(--panel-2);
+  color: var(--muted);
+}
+
+.delta.up {
+  color: var(--good);
+}
+.delta.down {
+  color: var(--bad);
+}
+
+/* ---- テーブル ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.note {
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 14px;
+  line-height: 1.7;
+}
+
+/* ---- スコアチップ ---- */
+.score-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff, var(--panel-2));
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.score-chip b {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-size: 15px;
+}
